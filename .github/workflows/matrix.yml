@@ -18,7 +18,9 @@ jobs:
           node-version: ${{ matrix.node }}
           
       - name: Installer les dependances
-        run: npm install
-        
+        run: |
+          npm install
+          npm install --save-dev jest
+          
       - name: Lancer les tests
         run: npm test
