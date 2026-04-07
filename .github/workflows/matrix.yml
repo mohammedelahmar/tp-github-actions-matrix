@@ -10,17 +10,18 @@ jobs:
         node: [16, 18, 20]
         os: [ubuntu-latest, windows-latest]
     steps:
-      - uses: actions/checkout@v4
-      
-      - name: Utiliser Node.js ${{ matrix.node }}
+      - name: Checkout du code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node }}
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
           
       - name: Installer les dependances
         run: |
-          npm install
+          npm init -y
           npm install --save-dev jest
           
       - name: Lancer les tests
-        run: npm test
+        run: npx jest
